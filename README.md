@@ -1,63 +1,85 @@
-# pgparity
+<p align="center">
+  <img src="docs/images/banner.svg" alt="pgparity: Oracle to PostgreSQL stored-routine behaviour checks" width="960" />
+</p>
 
-Vendor-neutral, single-binary behaviour-parity tester for Oracle → PostgreSQL stored-routine migrations.
+<p align="center">
+  <a href="https://github.com/Muhammad-Awais-Awan/pgparity/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Muhammad-Awais-Awan/pgparity/actions/workflows/ci.yml/badge.svg" /></a>
+  <img alt="License" src="https://img.shields.io/badge/license-Apache--2.0-blue" />
+  <img alt="Rust" src="https://img.shields.io/badge/rust-1.89%2B-orange" />
+  <img alt="Release" src="https://img.shields.io/badge/release-single%20binary-2f81f7" />
+</p>
 
-Converters stop at “it compiles”. pgparity executes the same procedure or function on disposable Oracle and PostgreSQL clones, compares return values, `OUT` / `IN OUT` parameters, ref-cursors, exceptions, and table-row side effects, then rolls back.
+<p align="center">
+  Converters stop at “it compiles”.<br />
+  <strong>pgparity runs the same procedure on Oracle and PostgreSQL and shows where the results differ.</strong>
+</p>
 
-Apache-2.0. No JVM, Python, or Oracle Instant Client.
+<p align="center">
+  <a href="#try-it-in-one-minute">Try it</a> ·
+  <a href="#run-against-live-clones">Live clones</a> ·
+  <a href="#cli">CLI</a> ·
+  <a href="#what-a-pass-means">What a pass means</a> ·
+  <a href="#docs">Docs</a>
+</p>
 
-A pass means “no difference found on these inputs”, not a formal proof of equivalence.
+---
 
-## Architecture
+## What you get
 
-```
-                 ┌──────────────┐     ┌─────────────────┐
-  discover  ───► │ data dicts   │────►│ routine pairing │
-                 └──────────────┘     └────────┬────────┘
-                                               │
-                 ┌──────────────┐     ┌────────▼────────┐
-  generate  ───► │ trap inputs  │────►│ dual execution  │
-                 └──────────────┘     │ + rollback      │
-                                      └────────┬────────┘
-                                               │
-                                      ┌────────▼────────┐
-                                      │ diff + shrink   │
-                                      └────────┬────────┘
-                         JUnit / JSON / HTML ◄─┘
-```
+| | |
+| --- | --- |
+| **One binary** | No JVM, Python, or Oracle Instant Client |
+| **Same routine, both databases** | Procedures and functions, including packages |
+| **Real behaviour, then rollback** | Return values, `OUT` / `IN OUT` params, ref-cursors, exceptions, table rows |
+| **Evidence you can sign off** | HTML, JSON, and JUnit reports |
 
-- `crates/pgparity-core` — engine, drivers, reports
-- `crates/pgparity-cli` — `pgparity` binary. This is the release artifact.
-- `crates/pgparity-server` — **frozen experimental prototype**. Not part of the release. Not production-hardened.
-- `web/` — **frozen experimental prototype** dashboard and site. Not part of the release. Not production-hardened.
-- `docker/` — disposable Oracle Free + PostgreSQL clones
-- `bench/` — reproducible benchmark, including the Phase 0 wrong-conversion baseline in `bench/wrong-conversions/`
+<p align="center">
+  <img src="docs/images/pipeline.svg" alt="pgparity pipeline: discover, pair, generate, run, diff, report" width="960" />
+</p>
 
-Live Oracle connectivity uses Oracle’s pure-Rust driver [`oracledb`](https://crates.io/crates/oracledb) (`26.0.0-beta.7`). See [docs/ORACLE_DRIVER.md](docs/ORACLE_DRIVER.md) for beta gaps and adapter fallbacks. PostgreSQL connectivity uses the native `postgres` / `tokio-postgres` stack. This repository has exercised community PostgreSQL. Other PostgreSQL distributions have not been verified here.
+<p align="center">
+  <img src="docs/images/report-diff.svg" alt="Sample report showing Oracle returning MISSING and PostgreSQL returning an empty string" width="960" />
+</p>
 
-## Install
+A pass means **no difference was found on these inputs**. It is not a formal proof of equivalence.
+
+## Try it in one minute
+
+No databases required. The offline demo uses built-in Oracle and PostgreSQL engines with the same traps as the Docker sample schemas.
 
 Rust 1.89+ is required to build from source.
 
 ```bash
 cargo build -p pgparity-cli --release
-./target/release/pgparity --help
 ```
 
-## Quickstart (offline demo)
-
-The demo engines encode the same Oracle vs PostgreSQL traps as the Docker sample schemas, so the full pipeline runs air-gapped:
+Linux / macOS:
 
 ```bash
+./target/release/pgparity demo --out ./pgparity-out
+```
+
+Windows:
+
+```powershell
+.\target\release\pgparity.exe demo --out .\pgparity-out
+```
+
+Open `./pgparity-out/pgparity-report.html` for the cutover sign-off report.
+
+You can also install the CLI on your `PATH`:
+
+```bash
+cargo install --path crates/pgparity-cli
 pgparity demo --out ./pgparity-out
 pgparity discover --demo
 pgparity generate --demo
 pgparity report --input ./pgparity-out/pgparity-run.json --out ./pgparity-out
 ```
 
-Open `./pgparity-out/pgparity-report.html` for the cutover sign-off report.
+## Run against live clones
 
-## Live clones
+Use disposable test clones only. Do not point pgparity at production.
 
 ```bash
 docker compose -f docker/docker-compose.yml up -d
@@ -70,38 +92,110 @@ pgparity run \
   --out ./pgparity-out
 ```
 
-Unsafe routines (`COMMIT`, `ROLLBACK`, `PRAGMA AUTONOMOUS_TRANSACTION`, `UTL_FILE`, `UTL_HTTP`, `DBMS_SCHEDULER`, PostgreSQL `pg_file_write` / `COPY ... PROGRAM` / `dblink`, and the same calls in transitive helpers or table triggers) are refused unless you pass both `--allow-unsafe` and `--disposable`. Dynamic SQL is refused unless `--allow-dynamic-sql` or `--dynamic-sql-allowlist` is passed. PostgreSQL TLS defaults to `sslmode=prefer` and also accepts `disable`, `require`, `verify-ca`, and `verify-full`, plus `--pg-sslrootcert`.
+Oracle URL form: `oracle://user:pass@host:1521/SERVICE`  
+PostgreSQL URL form: `postgres://user:pass@host:5432/db`
+
+Unsafe routines are refused unless you pass both `--allow-unsafe` and `--disposable`. That includes `COMMIT`, `ROLLBACK`, `PRAGMA AUTONOMOUS_TRANSACTION`, `UTL_FILE`, `UTL_HTTP`, `DBMS_SCHEDULER`, PostgreSQL `pg_file_write` / `COPY ... PROGRAM` / `dblink`, and the same calls in helpers or table triggers.
+
+Dynamic SQL is refused unless you pass `--allow-dynamic-sql` or `--dynamic-sql-allowlist`.
+
+PostgreSQL TLS defaults to `sslmode=prefer`. You can also use `disable`, `require`, `verify-ca`, and `verify-full`, plus `--pg-sslrootcert`.
+
+## What a pass means
+
+| Result | Meaning |
+| --- | --- |
+| **Pass** | No difference found on the generated inputs |
+| **Fail** | Oracle and PostgreSQL disagreed |
+| **Unsafe blocked** | The routine was refused before execution |
+| **Not proven** | No diff found, but branch coverage stayed below the threshold |
+
+Return and `OUT` comparison is strict by default. Clock, sequence, and UUID masking is opt-in: `--mask-clocks`, `--mask-sequences`, `--mask-uuids`.
+
+Unsafe, skipped, not-proven, and zero-case runs exit non-zero unless you pass `--allow-incomplete`.
 
 ## CLI
 
 | Command | Purpose |
 | --- | --- |
+| `pgparity demo` | Offline end-to-end pipeline |
 | `pgparity discover` | Read both dictionaries and pair routines |
 | `pgparity generate` | Emit trap-aware inputs |
 | `pgparity run` | Execute, diff, shrink, write reports |
 | `pgparity report` | Rebuild HTML/JUnit from JSON |
 | `pgparity upload` | POST a JSON run to the frozen experimental Team Server |
-| `pgparity demo` | Offline end-to-end pipeline |
 
-Useful flags: `--mapping pairs.yaml`, `--allow-unsafe --disposable`, `--max-cursor-rows`, `--float-tolerance`, `--mask-clocks`, `--mask-sequences`, `--mask-uuids`, `--snapshot-limit`, `--error-map`, `--allow-incomplete`, `--coverage-threshold`, `--allow-dynamic-sql`, `--dynamic-sql-allowlist`, `--pg-sslmode`, `--pg-sslrootcert`, `--server-url`, `--token`, `--postgres-flavour`. `--postgres-flavour` stores a label on the report. It is not evidence that a named PostgreSQL distribution was tested. Branch coverage is strict by default: unhit branches are reported as `not_proven`.
+Common flags:
 
-Oracle URL form: `oracle://user:pass@host:1521/SERVICE`.  
-PostgreSQL URL form: `postgres://user:pass@host:5432/db`.
+| Flag | Use |
+| --- | --- |
+| `--mapping pairs.yaml` | Override routine pairing |
+| `--allow-unsafe --disposable` | Allow unsafe routines on throwaway clones |
+| `--max-cursor-rows` | Cap ref-cursor fetch |
+| `--float-tolerance` | Float comparison tolerance |
+| `--mask-clocks` / `--mask-sequences` / `--mask-uuids` | Ignore volatile values |
+| `--snapshot-limit` | Fail if a watched table is too large |
+| `--error-map` | Map Oracle errors to PostgreSQL SQLSTATE |
+| `--coverage-threshold` | Required branch coverage. Default `100` |
+| `--allow-incomplete` | Permit exit 0 when a run is incomplete |
+| `--allow-dynamic-sql` / `--dynamic-sql-allowlist` | Allow dynamic SQL |
+| `--pg-sslmode` / `--pg-sslrootcert` | PostgreSQL TLS |
+| `--postgres-flavour` | Label stored on the report. Not proof that a named distribution was tested |
+| `--server-url` / `--token` | Upload to the experimental Team Server |
 
-## Docker benchmark
+## What it catches
+
+The Docker sample schemas include clean conversions and silent bugs:
+
+- `''` vs `NULL`
+- DATE time loss
+- NUMBER rounding
+- CHAR padding
+- ref-cursor NULL ordering
+- exception handler drift
+- table side effects
 
 ```bash
 docker compose -f docker/docker-compose.yml up -d
 ./bench/run-benchmark.sh
 ```
 
-The sample schemas include clean conversions and silent bugs: `''` vs `NULL`, DATE time loss, NUMBER rounding, CHAR padding, ref-cursor NULL ordering, exception handler drift, and table side effects.
+## How it is built
 
-The Phase 0 adversarial baseline lives in `bench/wrong-conversions/`. It records the unfixed engine’s live verdicts in `docs/PHASE0_BASELINE.md`. Phase 1 re-runs the same 30 conversions and records the truthful comparison results in `docs/PHASE1_RESULTS.md`. Phase 2 re-runs those conversions after schema-independent input generation, branch-coverage reporting, the recursive safety scan, PostgreSQL TLS, and typed binds; the live scorecard is `docs/PHASE2_RESULTS.md`. Phase 3 adds a live Docker CI job for that 30-case suite and a 100+ external-routine benchmark in `docs/EXTERNAL_BENCHMARK.md`.
+| Path | Role |
+| --- | --- |
+| `crates/pgparity-cli` | The `pgparity` binary. This is the release artifact. |
+| `crates/pgparity-core` | Engine, drivers, reports |
+| `docker/` | Disposable Oracle Free + PostgreSQL clones |
+| `bench/` | Reproducible benchmarks |
+| `crates/pgparity-server` | Frozen experimental prototype. Not released. |
+| `web/` | Frozen experimental dashboard. Not released. |
+
+Live Oracle connectivity uses Oracle’s pure-Rust driver [`oracledb`](https://crates.io/crates/oracledb) (`26.0.0-beta.7`). See [docs/ORACLE_DRIVER.md](docs/ORACLE_DRIVER.md) for beta gaps and adapter fallbacks. PostgreSQL connectivity uses the native `postgres` / `tokio-postgres` stack. This repository has exercised community PostgreSQL. Other PostgreSQL distributions have not been verified here.
+
+## Docs
+
+| Doc | Contents |
+| --- | --- |
+| [docs/ORACLE_DRIVER.md](docs/ORACLE_DRIVER.md) | rust-oracledb beta notes |
+| [docs/PHASE0_BASELINE.md](docs/PHASE0_BASELINE.md) | Unfixed engine baseline |
+| [docs/PHASE1_RESULTS.md](docs/PHASE1_RESULTS.md) | Phase 1 live scorecard |
+| [docs/PHASE2_RESULTS.md](docs/PHASE2_RESULTS.md) | Phase 2 live scorecard: 0 false passes / 30 |
+| [docs/EXTERNAL_BENCHMARK.md](docs/EXTERNAL_BENCHMARK.md) | 100+ external-routine audit |
+
+The Phase 0 adversarial baseline lives in `bench/wrong-conversions/`. The external-routine benchmark lives in `bench/external-100/`. `scripts/run-external-benchmark.sh` installs the vendored open-source Oracle routines, converts them with Ora2Pg, runs `pgparity` live, and writes `bench/external-100/results.json`.
+
+## CI and releases
+
+- [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `cargo fmt`, `cargo clippy`, `cargo test`, and the web typecheck/build.
+- [`.github/workflows/live-parity.yml`](.github/workflows/live-parity.yml) starts Docker Oracle Free and PostgreSQL 16, seeds the 30 wrong-conversion cases, and asserts false-pass, safety-block, and CLI exit-code requirements.
+- [`.github/workflows/release.yml`](.github/workflows/release.yml) attaches static Linux musl (`x86_64`, `aarch64`) and macOS `pgparity` CLI binaries to GitHub Releases.
+
+Server and web bundles are not released.
 
 ## Frozen experimental Team Server and dashboard
 
-`crates/pgparity-server` and `web/` are frozen experimental prototypes. They are excluded from GitHub Releases, bind to localhost by default, and are not production-hardened.
+`crates/pgparity-server` and `web/` are frozen experimental prototypes. They bind to localhost by default and are not production-hardened.
 
 ```bash
 cargo build -p pgparity-server
@@ -118,14 +212,10 @@ cd web && npm install && npm run build && cd ..
 pgparity upload --input ./pgparity-out/pgparity-run.json --server-url http://127.0.0.1:8787
 ```
 
-The prototype dashboard can list run history, inspect diffs, and record approve/reject decisions against a local SQLite file. The seed file is one offline demo fixture for local development.
-
-## CI
-
-`.github/workflows/ci.yml` runs `cargo fmt`, `cargo clippy`, `cargo test`, and the web typecheck/build. `.github/workflows/live-parity.yml` is a separate live-database job: it starts Docker Oracle Free and PostgreSQL 16, seeds the 30 wrong-conversion cases, runs `scripts/run-live-ci.sh`, and asserts false-pass, safety-block, and CLI exit-code requirements. That workflow runs on pushes and pull requests to `main`, and on `workflow_dispatch`. `.github/workflows/release.yml` attaches static Linux musl (`x86_64`, `aarch64`) and macOS `pgparity` CLI binaries to GitHub Releases. Server and web bundles are not released.
-
-The external-routine benchmark lives in `bench/external-100/`. `scripts/run-external-benchmark.sh` installs the vendored open-source Oracle routines, converts them with Ora2Pg, runs `pgparity` live, and writes `bench/external-100/results.json`.
-
 ## Limits
 
-Run only against test clones. Clock, sequence, and UUID masking is opt-in (`--mask-clocks`, `--mask-sequences`, `--mask-uuids`). Return and OUT comparison is strict by default. Unsafe, skipped, not-proven, and zero-case runs exit non-zero unless `--allow-incomplete` is passed. Collection binds on rust-oracledb remain a documented beta gap with a JSON fallback. See `docs/PHASE0_BASELINE.md`, `docs/PHASE1_RESULTS.md`, and `docs/PHASE2_RESULTS.md` for the live wrong-conversion scorecards.
+Run only against test clones. Collection binds on rust-oracledb remain a documented beta gap with a JSON fallback. See the phase scorecards for live wrong-conversion results.
+
+## License
+
+Apache-2.0. See [LICENSE](LICENSE).

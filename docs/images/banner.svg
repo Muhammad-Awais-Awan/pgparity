@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" role="img" aria-labelledby="title desc">
+  <title id="title">pgparity</title>
+  <desc id="desc">Oracle to PostgreSQL stored-routine behaviour parity tester</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="220" rx="20" fill="url(#bg)"/>
+  <rect x="36" y="58" width="104" height="104" rx="24" fill="#2f81f7"/>
+  <text x="88" y="124" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff">Pp</text>
+  <text x="168" y="108" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="48" font-weight="700" fill="#f0f6fc">pgparity</text>
+  <text x="168" y="148" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" fill="#9aa3b2">Oracle → PostgreSQL stored-routine behaviour checks</text>
+  <rect x="700" y="78" width="100" height="64" rx="12" fill="#3d1f24"/>
+  <text x="750" y="116" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffa198">Oracle</text>
+  <text x="820" y="116" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" fill="#9aa3b2">↔</text>
+  <rect x="840" y="78" width="84" height="64" rx="12" fill="#1b3326"/>
+  <text x="882" y="116" text-anchor="middle" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#7ee787">PG</text>
+</svg>

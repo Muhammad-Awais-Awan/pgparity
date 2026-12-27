@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 168" role="img" aria-labelledby="title desc">
+  <title id="title">pgparity pipeline</title>
+  <desc id="desc">Discover, pair, generate inputs, run both databases, diff, and write reports</desc>
+  <rect width="960" height="168" rx="16" fill="#0d1117"/>
+  <g font-family="Segoe UI, Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="20" y="44" width="130" height="80" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="85" y="78" font-size="14" font-weight="700" fill="#58a6ff">1. Discover</text>
+    <text x="85" y="100" font-size="12" fill="#9aa3b2">Read both catalogs</text>
+
+    <rect x="176" y="44" width="130" height="80" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="241" y="78" font-size="14" font-weight="700" fill="#58a6ff">2. Pair</text>
+    <text x="241" y="100" font-size="12" fill="#9aa3b2">Match routines</text>
+
+    <rect x="332" y="44" width="130" height="80" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="397" y="78" font-size="14" font-weight="700" fill="#58a6ff">3. Generate</text>
+    <text x="397" y="100" font-size="12" fill="#9aa3b2">Trap-aware inputs</text>
+
+    <rect x="488" y="44" width="130" height="80" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="553" y="78" font-size="14" font-weight="700" fill="#58a6ff">4. Run</text>
+    <text x="553" y="100" font-size="12" fill="#9aa3b2">Both sides, rollback</text>
+
+    <rect x="644" y="44" width="130" height="80" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="709" y="78" font-size="14" font-weight="700" fill="#58a6ff">5. Diff</text>
+    <text x="709" y="100" font-size="12" fill="#9aa3b2">Shrink failures</text>
+
+    <rect x="800" y="44" width="140" height="80" rx="12" fill="#161b22" stroke="#30363d"/>
+    <text x="870" y="78" font-size="14" font-weight="700" fill="#58a6ff">6. Report</text>
+    <text x="870" y="100" font-size="12" fill="#9aa3b2">HTML / JSON / JUnit</text>
+  </g>
+  <g fill="#30363d">
+    <polygon points="156,84 168,78 168,90"/>
+    <polygon points="312,84 324,78 324,90"/>
+    <polygon points="468,84 480,78 480,90"/>
+    <polygon points="624,84 636,78 636,90"/>
+    <polygon points="780,84 792,78 792,90"/>
+  </g>
+</svg>
