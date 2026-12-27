@@ -1,0 +1,50 @@
+ALTER SESSION SET CONTAINER = FREEPDB1;
+ALTER SESSION SET CURRENT_SCHEMA = LEDGER;
+
+CREATE TABLE accounts (
+  account_code VARCHAR2(20) PRIMARY KEY,
+  balance NUMBER(20,4)
+);
+INSERT INTO accounts VALUES ('ACME-2044', 1250.7500);
+INSERT INTO accounts VALUES ('OTHER-1', 10.0000);
+COMMIT;
+
+CREATE OR REPLACE FUNCTION p0_precise_amount RETURN NUMBER IS
+BEGIN
+  RETURN 9007199254740993;
+END;
+/
+
+CREATE OR REPLACE FUNCTION get_known_balance(p_account_code VARCHAR2) RETURN NUMBER IS
+  v NUMBER;
+BEGIN
+  SELECT balance INTO v FROM accounts WHERE account_code = 'ACME-2044';
+  RETURN v;
+END;
+/
+
+CREATE OR REPLACE FUNCTION p0_withdraw(p_account_code VARCHAR2, p_amount NUMBER) RETURN NUMBER IS
+  v NUMBER;
+BEGIN
+  SELECT balance INTO v FROM accounts WHERE account_code = 'ACME-2044';
+  IF v < 99999 THEN
+    RAISE_APPLICATION_ERROR(-20001, 'insufficient funds');
+  END IF;
+  RETURN v - p_amount;
+END;
+/
+
+CREATE OR REPLACE FUNCTION p0_ledger_fee(p_account_code VARCHAR2, p_amount NUMBER) RETURN NUMBER IS
+BEGIN
+  IF p_account_code = 'ACME-2044' AND p_amount = 1250.75 THEN
+    RETURN 12.50;
+  END IF;
+  RETURN 0;
+END;
+/
+
+GRANT EXECUTE ON p0_precise_amount TO hr;
+GRANT EXECUTE ON get_known_balance TO hr;
+GRANT EXECUTE ON p0_withdraw TO hr;
+GRANT EXECUTE ON p0_ledger_fee TO hr;
+GRANT SELECT ON accounts TO hr;

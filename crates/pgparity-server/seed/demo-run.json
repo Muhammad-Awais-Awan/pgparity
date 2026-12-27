@@ -1,0 +1,5340 @@
+{
+  "run_id": "8d90d1a6-1f5b-4718-b9f9-dad331cc009a",
+  "project": "hr-sample",
+  "environment": "demo",
+  "summary": {
+    "total": 85,
+    "passed": 64,
+    "failed": 20,
+    "unsafe_blocked": 1,
+    "skipped": 0,
+    "errors": 0
+  },
+  "governance": {
+    "tool": "pgparity",
+    "version": "0.1.0",
+    "generated_at": "2026-12-26T14:57:01.247844567+00:00",
+    "mode": "demo",
+    "oracle_target": "demo://oracle",
+    "postgres_target": "demo://postgres",
+    "postgres_flavour": "community",
+    "allow_unsafe": false,
+    "disposable": false,
+    "masking": {
+      "mask_clocks": true,
+      "mask_sequences": true,
+      "mask_uuids": true,
+      "float_tolerance": 1e-9,
+      "trim_char_padding": false
+    },
+    "notes": [
+      "Offline demo fixture for local dashboard development. This is not a live EDB, Aurora, Azure, or Inzent run.",
+      "A pass means no difference was found on the generated inputs; it is not a formal proof of equivalence.",
+      "Run only against disposable test clones. COMMIT, autonomous transactions, and file/HTTP calls cannot be undone by rollback."
+    ]
+  },
+  "pairs": [
+    {
+      "id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle": "HR.GET_EMPLOYEE_NAME",
+      "postgres": "hr.get_employee_name",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.NORMALIZE_EMAIL=>hr.normalize_email",
+      "oracle": "HR.NORMALIZE_EMAIL",
+      "postgres": "hr.normalize_email",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle": "HR.HIRE_STAMP",
+      "postgres": "hr.hire_stamp",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.ROUND_COMMISSION=>hr.round_commission",
+      "oracle": "HR.ROUND_COMMISSION",
+      "postgres": "hr.round_commission",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.FIND_DEPT_BY_CODE=>hr.find_dept_by_code",
+      "oracle": "HR.FIND_DEPT_BY_CODE",
+      "postgres": "hr.find_dept_by_code",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.LIST_EMPLOYEES=>hr.list_employees",
+      "oracle": "HR.LIST_EMPLOYEES",
+      "postgres": "hr.list_employees",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle": "HR.RAISE_SALARY",
+      "postgres": "hr.raise_salary",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.SAFE_DIVIDE=>hr.safe_divide",
+      "oracle": "HR.SAFE_DIVIDE",
+      "postgres": "hr.safe_divide",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.DIVIDE_OR_NULL=>hr.divide_or_null",
+      "oracle": "HR.DIVIDE_OR_NULL",
+      "postgres": "hr.divide_or_null",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.EMP_PKG.GET_COUNT=>hr.emp_pkg.get_count",
+      "oracle": "HR.EMP_PKG.GET_COUNT",
+      "postgres": "hr.emp_pkg.get_count",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.UNSAFE_COMMIT_AUDIT=>hr.unsafe_commit_audit",
+      "oracle": "HR.UNSAFE_COMMIT_AUDIT",
+      "postgres": "hr.unsafe_commit_audit",
+      "mapping_source": "exact"
+    },
+    {
+      "id": "HR.CLOCK_NOW=>hr.clock_now",
+      "oracle": "HR.CLOCK_NOW",
+      "postgres": "hr.clock_now",
+      "mapping_source": "exact"
+    }
+  ],
+  "cases": [
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7369
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Text",
+          "value": "SMITH"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Text",
+          "value": "SMITH"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7499
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Text",
+          "value": "ALLEN"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Text",
+          "value": "ALLEN"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7521
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Text",
+          "value": "WARD"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Text",
+          "value": "WARD"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7839
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Text",
+          "value": "KING"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Text",
+          "value": "KING"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7902
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Text",
+          "value": "FORD"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Text",
+          "value": "FORD"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7654
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Text",
+          "value": "MARTIN"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Text",
+          "value": "MARTIN"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "1.225"
+          }
+        },
+        "trap_tags": [
+          "number_round_half"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "1.224"
+          }
+        },
+        "trap_tags": [
+          "number_round_down"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "0"
+          }
+        },
+        "trap_tags": [
+          "zero_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "-1.235"
+          }
+        },
+        "trap_tags": [
+          "negative_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.GET_EMPLOYEE_NAME=>hr.get_employee_name",
+      "oracle_routine": "HR.GET_EMPLOYEE_NAME",
+      "postgres_routine": "hr.get_employee_name",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "999.995"
+          }
+        },
+        "trap_tags": [
+          "precision_boundary"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.NORMALIZE_EMAIL=>hr.normalize_email",
+      "oracle_routine": "HR.NORMALIZE_EMAIL",
+      "postgres_routine": "hr.normalize_email",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMAIL": {
+            "kind": "Text",
+            "value": ""
+          }
+        },
+        "trap_tags": [
+          "empty_string_vs_null"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Text",
+          "value": "MISSING"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Text",
+          "value": ""
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "return_value",
+          "oracle": "\"MISSING\"",
+          "postgres": "\"\"",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMAIL": {
+            "kind": "Text",
+            "value": ""
+          }
+        },
+        "trap_tags": [
+          "empty_string_vs_null"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.NORMALIZE_EMAIL=>hr.normalize_email",
+      "oracle_routine": "HR.NORMALIZE_EMAIL",
+      "postgres_routine": "hr.normalize_email",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMAIL": {
+            "kind": "Null"
+          }
+        },
+        "trap_tags": [
+          "null_input"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Text",
+          "value": "MISSING"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Text",
+          "value": "MISSING"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.NORMALIZE_EMAIL=>hr.normalize_email",
+      "oracle_routine": "HR.NORMALIZE_EMAIL",
+      "postgres_routine": "hr.normalize_email",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMAIL": {
+            "kind": "Text",
+            "value": "  "
+          }
+        },
+        "trap_tags": [
+          "blank_spaces"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Text",
+          "value": "  "
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Text",
+          "value": "  "
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.NORMALIZE_EMAIL=>hr.normalize_email",
+      "oracle_routine": "HR.NORMALIZE_EMAIL",
+      "postgres_routine": "hr.normalize_email",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMAIL": {
+            "kind": "Text",
+            "value": "User@Example.COM"
+          }
+        },
+        "trap_tags": [
+          "mixed_case"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Text",
+          "value": "user@example.com"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Text",
+          "value": "user@example.com"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7369
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Timestamp",
+          "value": "1980-12-17 09:15:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Date",
+          "value": "1980-12-17 00:00:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "return_value",
+          "oracle": "1980-12-17 09:15:00",
+          "postgres": "1980-12-17 00:00:00",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7369
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7499
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Timestamp",
+          "value": "1981-02-20 14:30:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Date",
+          "value": "1981-02-20 00:00:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "return_value",
+          "oracle": "1981-02-20 14:30:00",
+          "postgres": "1981-02-20 00:00:00",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7499
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7521
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Timestamp",
+          "value": "1981-02-22 08:00:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Date",
+          "value": "1981-02-22 00:00:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "return_value",
+          "oracle": "1981-02-22 08:00:00",
+          "postgres": "1981-02-22 00:00:00",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7521
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7839
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Timestamp",
+          "value": "1981-11-17 00:00:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Date",
+          "value": "1981-11-17 00:00:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "return_value",
+          "oracle": "1981-11-17 00:00:00",
+          "postgres": "1981-11-17 00:00:00",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7839
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7902
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Timestamp",
+          "value": "1981-12-03 11:45:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Date",
+          "value": "1981-12-03 00:00:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "return_value",
+          "oracle": "1981-12-03 11:45:00",
+          "postgres": "1981-12-03 00:00:00",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7902
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7654
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Timestamp",
+          "value": "1981-09-28 16:20:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Date",
+          "value": "1981-09-28 00:00:00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "return_value",
+          "oracle": "1981-09-28 16:20:00",
+          "postgres": "1981-09-28 00:00:00",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7654
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "1.225"
+          }
+        },
+        "trap_tags": [
+          "number_round_half"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "1.224"
+          }
+        },
+        "trap_tags": [
+          "number_round_down"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "0"
+          }
+        },
+        "trap_tags": [
+          "zero_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "-1.235"
+          }
+        },
+        "trap_tags": [
+          "negative_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.HIRE_STAMP=>hr.hire_stamp",
+      "oracle_routine": "HR.HIRE_STAMP",
+      "postgres_routine": "hr.hire_stamp",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "999.995"
+          }
+        },
+        "trap_tags": [
+          "precision_boundary"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.ROUND_COMMISSION=>hr.round_commission",
+      "oracle_routine": "HR.ROUND_COMMISSION",
+      "postgres_routine": "hr.round_commission",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_AMOUNT": {
+            "kind": "Number",
+            "value": "1.225"
+          }
+        },
+        "trap_tags": [
+          "number_round_half"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1.23"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1.22"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "return_value",
+          "oracle": "1.23",
+          "postgres": "1.22",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_AMOUNT": {
+            "kind": "Number",
+            "value": "1.225"
+          }
+        },
+        "trap_tags": [
+          "number_round_half"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.ROUND_COMMISSION=>hr.round_commission",
+      "oracle_routine": "HR.ROUND_COMMISSION",
+      "postgres_routine": "hr.round_commission",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_AMOUNT": {
+            "kind": "Number",
+            "value": "1.224"
+          }
+        },
+        "trap_tags": [
+          "number_round_down"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1.22"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1.22"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.ROUND_COMMISSION=>hr.round_commission",
+      "oracle_routine": "HR.ROUND_COMMISSION",
+      "postgres_routine": "hr.round_commission",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_AMOUNT": {
+            "kind": "Number",
+            "value": "0"
+          }
+        },
+        "trap_tags": [
+          "zero_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "0.00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "0.00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.ROUND_COMMISSION=>hr.round_commission",
+      "oracle_routine": "HR.ROUND_COMMISSION",
+      "postgres_routine": "hr.round_commission",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_AMOUNT": {
+            "kind": "Number",
+            "value": "-1.235"
+          }
+        },
+        "trap_tags": [
+          "negative_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "-1.24"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "-1.23"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "return_value",
+          "oracle": "-1.24",
+          "postgres": "-1.23",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_AMOUNT": {
+            "kind": "Number",
+            "value": "-1.235"
+          }
+        },
+        "trap_tags": [
+          "negative_numeric"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.ROUND_COMMISSION=>hr.round_commission",
+      "oracle_routine": "HR.ROUND_COMMISSION",
+      "postgres_routine": "hr.round_commission",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_AMOUNT": {
+            "kind": "Number",
+            "value": "999.995"
+          }
+        },
+        "trap_tags": [
+          "precision_boundary"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1000.00"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "999.99"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "return_value",
+          "oracle": "1000.00",
+          "postgres": "999.99",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_AMOUNT": {
+            "kind": "Number",
+            "value": "999.995"
+          }
+        },
+        "trap_tags": [
+          "precision_boundary"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.FIND_DEPT_BY_CODE=>hr.find_dept_by_code",
+      "oracle_routine": "HR.FIND_DEPT_BY_CODE",
+      "postgres_routine": "hr.find_dept_by_code",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_CODE": {
+            "kind": "Text",
+            "value": ""
+          }
+        },
+        "trap_tags": [
+          "empty_string_vs_null"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.FIND_DEPT_BY_CODE=>hr.find_dept_by_code",
+      "oracle_routine": "HR.FIND_DEPT_BY_CODE",
+      "postgres_routine": "hr.find_dept_by_code",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_CODE": {
+            "kind": "Null"
+          }
+        },
+        "trap_tags": [
+          "null_input"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.FIND_DEPT_BY_CODE=>hr.find_dept_by_code",
+      "oracle_routine": "HR.FIND_DEPT_BY_CODE",
+      "postgres_routine": "hr.find_dept_by_code",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_CODE": {
+            "kind": "Text",
+            "value": "  "
+          }
+        },
+        "trap_tags": [
+          "blank_spaces"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.FIND_DEPT_BY_CODE=>hr.find_dept_by_code",
+      "oracle_routine": "HR.FIND_DEPT_BY_CODE",
+      "postgres_routine": "hr.find_dept_by_code",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_CODE": {
+            "kind": "Text",
+            "value": "User@Example.COM"
+          }
+        },
+        "trap_tags": [
+          "mixed_case"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.FIND_DEPT_BY_CODE=>hr.find_dept_by_code",
+      "oracle_routine": "HR.FIND_DEPT_BY_CODE",
+      "postgres_routine": "hr.find_dept_by_code",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_CODE": {
+            "kind": "Text",
+            "value": "RD"
+          }
+        },
+        "trap_tags": [
+          "char_unpadded"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 20
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "exception",
+          "oracle": "success",
+          "postgres": "P0002 query returned no rows",
+          "note": "PostgreSQL raised, Oracle succeeded"
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_CODE": {
+            "kind": "Text",
+            "value": "RD"
+          }
+        },
+        "trap_tags": [
+          "char_unpadded"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.FIND_DEPT_BY_CODE=>hr.find_dept_by_code",
+      "oracle_routine": "HR.FIND_DEPT_BY_CODE",
+      "postgres_routine": "hr.find_dept_by_code",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_CODE": {
+            "kind": "Text",
+            "value": "RD  "
+          }
+        },
+        "trap_tags": [
+          "char_trailing_spaces"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 20
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 20
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.FIND_DEPT_BY_CODE=>hr.find_dept_by_code",
+      "oracle_routine": "HR.FIND_DEPT_BY_CODE",
+      "postgres_routine": "hr.find_dept_by_code",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_CODE": {
+            "kind": "Text",
+            "value": "ACCT"
+          }
+        },
+        "trap_tags": [
+          "char_exact"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 10
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 10
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.LIST_EMPLOYEES=>hr.list_employees",
+      "oracle_routine": "HR.LIST_EMPLOYEES",
+      "postgres_routine": "hr.list_employees",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Number",
+            "value": "1.225"
+          }
+        },
+        "trap_tags": [
+          "number_round_half"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.LIST_EMPLOYEES=>hr.list_employees",
+      "oracle_routine": "HR.LIST_EMPLOYEES",
+      "postgres_routine": "hr.list_employees",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Number",
+            "value": "1.224"
+          }
+        },
+        "trap_tags": [
+          "number_round_down"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.LIST_EMPLOYEES=>hr.list_employees",
+      "oracle_routine": "HR.LIST_EMPLOYEES",
+      "postgres_routine": "hr.list_employees",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Number",
+            "value": "0"
+          }
+        },
+        "trap_tags": [
+          "zero_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.LIST_EMPLOYEES=>hr.list_employees",
+      "oracle_routine": "HR.LIST_EMPLOYEES",
+      "postgres_routine": "hr.list_employees",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Number",
+            "value": "-1.235"
+          }
+        },
+        "trap_tags": [
+          "negative_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.LIST_EMPLOYEES=>hr.list_employees",
+      "oracle_routine": "HR.LIST_EMPLOYEES",
+      "postgres_routine": "hr.list_employees",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Number",
+            "value": "999.995"
+          }
+        },
+        "trap_tags": [
+          "precision_boundary"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.LIST_EMPLOYEES=>hr.list_employees",
+      "oracle_routine": "HR.LIST_EMPLOYEES",
+      "postgres_routine": "hr.list_employees",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Integer",
+            "value": 99
+          }
+        },
+        "trap_tags": [
+          "zero_rows"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": []
+          }
+        },
+        "cursors": {
+          "P_CURSOR": []
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.LIST_EMPLOYEES=>hr.list_employees",
+      "oracle_routine": "HR.LIST_EMPLOYEES",
+      "postgres_routine": "hr.list_employees",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Integer",
+            "value": 10
+          }
+        },
+        "trap_tags": [
+          "one_row"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": [
+              {
+                "COMM": {
+                  "kind": "Null"
+                },
+                "EMPNO": {
+                  "kind": "Integer",
+                  "value": 7839
+                },
+                "ENAME": {
+                  "kind": "Text",
+                  "value": "KING"
+                }
+              }
+            ]
+          }
+        },
+        "cursors": {
+          "P_CURSOR": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7839
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "KING"
+              }
+            }
+          ]
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": [
+              {
+                "COMM": {
+                  "kind": "Null"
+                },
+                "EMPNO": {
+                  "kind": "Integer",
+                  "value": 7839
+                },
+                "ENAME": {
+                  "kind": "Text",
+                  "value": "KING"
+                }
+              }
+            ]
+          }
+        },
+        "cursors": {
+          "P_CURSOR": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7839
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "KING"
+              }
+            }
+          ]
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.LIST_EMPLOYEES=>hr.list_employees",
+      "oracle_routine": "HR.LIST_EMPLOYEES",
+      "postgres_routine": "hr.list_employees",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Integer",
+            "value": 30
+          }
+        },
+        "trap_tags": [
+          "many_rows"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": [
+              {
+                "COMM": {
+                  "kind": "Number",
+                  "value": "300.00"
+                },
+                "EMPNO": {
+                  "kind": "Integer",
+                  "value": 7499
+                },
+                "ENAME": {
+                  "kind": "Text",
+                  "value": "ALLEN"
+                }
+              },
+              {
+                "COMM": {
+                  "kind": "Number",
+                  "value": "500.00"
+                },
+                "EMPNO": {
+                  "kind": "Integer",
+                  "value": 7521
+                },
+                "ENAME": {
+                  "kind": "Text",
+                  "value": "WARD"
+                }
+              },
+              {
+                "COMM": {
+                  "kind": "Null"
+                },
+                "EMPNO": {
+                  "kind": "Integer",
+                  "value": 7654
+                },
+                "ENAME": {
+                  "kind": "Text",
+                  "value": "MARTIN"
+                }
+              }
+            ]
+          }
+        },
+        "cursors": {
+          "P_CURSOR": [
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "300.00"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7499
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "ALLEN"
+              }
+            },
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "500.00"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7521
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "WARD"
+              }
+            },
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7654
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "MARTIN"
+              }
+            }
+          ]
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_CURSOR": {
+            "kind": "Cursor",
+            "value": [
+              {
+                "COMM": {
+                  "kind": "Null"
+                },
+                "EMPNO": {
+                  "kind": "Integer",
+                  "value": 7654
+                },
+                "ENAME": {
+                  "kind": "Text",
+                  "value": "MARTIN"
+                }
+              },
+              {
+                "COMM": {
+                  "kind": "Number",
+                  "value": "300.00"
+                },
+                "EMPNO": {
+                  "kind": "Integer",
+                  "value": 7499
+                },
+                "ENAME": {
+                  "kind": "Text",
+                  "value": "ALLEN"
+                }
+              },
+              {
+                "COMM": {
+                  "kind": "Number",
+                  "value": "500.00"
+                },
+                "EMPNO": {
+                  "kind": "Integer",
+                  "value": 7521
+                },
+                "ENAME": {
+                  "kind": "Text",
+                  "value": "WARD"
+                }
+              }
+            ]
+          }
+        },
+        "cursors": {
+          "P_CURSOR": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7654
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "MARTIN"
+              }
+            },
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "300.00"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7499
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "ALLEN"
+              }
+            },
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "500.00"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7521
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "WARD"
+              }
+            }
+          ]
+        },
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "cursor.P_CURSOR[0]",
+          "oracle": "COMM=300.00 EMPNO=7499 ENAME=\"ALLEN\"",
+          "postgres": "COMM=NULL EMPNO=7654 ENAME=\"MARTIN\"",
+          "note": "ref-cursor row mismatch (order-sensitive)"
+        },
+        {
+          "path": "cursor.P_CURSOR[1]",
+          "oracle": "COMM=500.00 EMPNO=7521 ENAME=\"WARD\"",
+          "postgres": "COMM=300.00 EMPNO=7499 ENAME=\"ALLEN\"",
+          "note": "ref-cursor row mismatch (order-sensitive)"
+        },
+        {
+          "path": "cursor.P_CURSOR[2]",
+          "oracle": "COMM=NULL EMPNO=7654 ENAME=\"MARTIN\"",
+          "postgres": "COMM=500.00 EMPNO=7521 ENAME=\"WARD\"",
+          "note": "ref-cursor row mismatch (order-sensitive)"
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Integer",
+            "value": 30
+          }
+        },
+        "trap_tags": [
+          "many_rows"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7369
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "10"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "880.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "800.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "diffs": [
+        {
+          "path": "out.P_NEW_SAL",
+          "oracle": "880.00",
+          "postgres": "800.00",
+          "note": null
+        },
+        {
+          "path": "table_deltas",
+          "oracle": "EMPLOYEES:+1/-1",
+          "postgres": "none",
+          "note": "before/after table side effects differ"
+        }
+      ],
+      "table_deltas_oracle": [
+        {
+          "table": "EMPLOYEES",
+          "inserted": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 20
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": "smith@examplecorp.com"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7369
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "SMITH"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1980-12-17 09:15:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "CLERK"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "880.00"
+              }
+            }
+          ],
+          "deleted": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 20
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": "smith@examplecorp.com"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7369
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "SMITH"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1980-12-17 09:15:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "CLERK"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "800.00"
+              }
+            }
+          ],
+          "updated": []
+        }
+      ],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7369
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "1"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 1,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7499
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "10"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "1760.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "1600.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "diffs": [
+        {
+          "path": "out.P_NEW_SAL",
+          "oracle": "1760.00",
+          "postgres": "1600.00",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [
+        {
+          "table": "EMPLOYEES",
+          "inserted": [
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "300.00"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 30
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": ""
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7499
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "ALLEN"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-02-20 14:30:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "SALESMAN"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "1760.00"
+              }
+            }
+          ],
+          "deleted": [
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "300.00"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 30
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": ""
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7499
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "ALLEN"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-02-20 14:30:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "SALESMAN"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "1600.00"
+              }
+            }
+          ],
+          "updated": []
+        }
+      ],
+      "table_deltas_postgres": [
+        {
+          "table": "EMPLOYEES",
+          "inserted": [
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "330.00"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 30
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": ""
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7499
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "ALLEN"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-02-20 14:30:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "SALESMAN"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "1600.00"
+              }
+            }
+          ],
+          "deleted": [
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "300.00"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 30
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": ""
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7499
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "ALLEN"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-02-20 14:30:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "SALESMAN"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "1600.00"
+              }
+            }
+          ],
+          "updated": []
+        }
+      ],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7499
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "1"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 1,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7521
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "10"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "1375.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "1250.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "diffs": [
+        {
+          "path": "out.P_NEW_SAL",
+          "oracle": "1375.00",
+          "postgres": "1250.00",
+          "note": null
+        }
+      ],
+      "table_deltas_oracle": [
+        {
+          "table": "EMPLOYEES",
+          "inserted": [
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "500.00"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 30
+              },
+              "EMAIL": {
+                "kind": "Null"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7521
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "WARD"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-02-22 08:00:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "SALESMAN"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "1375.00"
+              }
+            }
+          ],
+          "deleted": [
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "500.00"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 30
+              },
+              "EMAIL": {
+                "kind": "Null"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7521
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "WARD"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-02-22 08:00:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "SALESMAN"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "1250.00"
+              }
+            }
+          ],
+          "updated": []
+        }
+      ],
+      "table_deltas_postgres": [
+        {
+          "table": "EMPLOYEES",
+          "inserted": [
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "550.00"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 30
+              },
+              "EMAIL": {
+                "kind": "Null"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7521
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "WARD"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-02-22 08:00:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "SALESMAN"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "1250.00"
+              }
+            }
+          ],
+          "deleted": [
+            {
+              "COMM": {
+                "kind": "Number",
+                "value": "500.00"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 30
+              },
+              "EMAIL": {
+                "kind": "Null"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7521
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "WARD"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-02-22 08:00:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "SALESMAN"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "1250.00"
+              }
+            }
+          ],
+          "updated": []
+        }
+      ],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7521
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "1"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 1,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7839
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "10"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "5500.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "5000.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "diffs": [
+        {
+          "path": "out.P_NEW_SAL",
+          "oracle": "5500.00",
+          "postgres": "5000.00",
+          "note": null
+        },
+        {
+          "path": "table_deltas",
+          "oracle": "EMPLOYEES:+1/-1",
+          "postgres": "none",
+          "note": "before/after table side effects differ"
+        }
+      ],
+      "table_deltas_oracle": [
+        {
+          "table": "EMPLOYEES",
+          "inserted": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 10
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": "king@examplecorp.com"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7839
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "KING"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-11-17 00:00:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "PRESIDENT"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "5500.00"
+              }
+            }
+          ],
+          "deleted": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 10
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": "king@examplecorp.com"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7839
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "KING"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-11-17 00:00:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "PRESIDENT"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "5000.00"
+              }
+            }
+          ],
+          "updated": []
+        }
+      ],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7839
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "1"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 1,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7902
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "10"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "3300.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "3000.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "diffs": [
+        {
+          "path": "out.P_NEW_SAL",
+          "oracle": "3300.00",
+          "postgres": "3000.00",
+          "note": null
+        },
+        {
+          "path": "table_deltas",
+          "oracle": "EMPLOYEES:+1/-1",
+          "postgres": "none",
+          "note": "before/after table side effects differ"
+        }
+      ],
+      "table_deltas_oracle": [
+        {
+          "table": "EMPLOYEES",
+          "inserted": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 20
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": "ford@examplecorp.com"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7902
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "FORD"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-12-03 11:45:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "ANALYST"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "3300.00"
+              }
+            }
+          ],
+          "deleted": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 20
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": "ford@examplecorp.com"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7902
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "FORD"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-12-03 11:45:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "ANALYST"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "3000.00"
+              }
+            }
+          ],
+          "updated": []
+        }
+      ],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7902
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "1"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 1,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7654
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "10"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "1375.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {
+          "P_NEW_SAL": {
+            "kind": "Number",
+            "value": "1250.00"
+          }
+        },
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 1
+      },
+      "diffs": [
+        {
+          "path": "out.P_NEW_SAL",
+          "oracle": "1375.00",
+          "postgres": "1250.00",
+          "note": null
+        },
+        {
+          "path": "table_deltas",
+          "oracle": "EMPLOYEES:+1/-1",
+          "postgres": "none",
+          "note": "before/after table side effects differ"
+        }
+      ],
+      "table_deltas_oracle": [
+        {
+          "table": "EMPLOYEES",
+          "inserted": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 30
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": "martin@examplecorp.com"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7654
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "MARTIN"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-09-28 16:20:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "SALESMAN"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "1375.00"
+              }
+            }
+          ],
+          "deleted": [
+            {
+              "COMM": {
+                "kind": "Null"
+              },
+              "DEPTNO": {
+                "kind": "Integer",
+                "value": 30
+              },
+              "EMAIL": {
+                "kind": "Text",
+                "value": "martin@examplecorp.com"
+              },
+              "EMPNO": {
+                "kind": "Integer",
+                "value": 7654
+              },
+              "ENAME": {
+                "kind": "Text",
+                "value": "MARTIN"
+              },
+              "HIRE_DATE": {
+                "kind": "Timestamp",
+                "value": "1981-09-28 16:20:00"
+              },
+              "JOB": {
+                "kind": "Text",
+                "value": "SALESMAN"
+              },
+              "SAL": {
+                "kind": "Number",
+                "value": "1250.00"
+              }
+            }
+          ],
+          "updated": []
+        }
+      ],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Integer",
+            "value": 7654
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "1"
+          }
+        },
+        "trap_tags": [
+          "sample_row"
+        ]
+      },
+      "duration_ms": 1,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "1.225"
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "1.225"
+          }
+        },
+        "trap_tags": [
+          "number_round_half"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "1.224"
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "1.224"
+          }
+        },
+        "trap_tags": [
+          "number_round_down"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "0"
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "0"
+          }
+        },
+        "trap_tags": [
+          "zero_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "-1.235"
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "-1.235"
+          }
+        },
+        "trap_tags": [
+          "negative_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.RAISE_SALARY=>hr.raise_salary",
+      "oracle_routine": "HR.RAISE_SALARY",
+      "postgres_routine": "hr.raise_salary",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_EMPNO": {
+            "kind": "Number",
+            "value": "999.995"
+          },
+          "P_PCT": {
+            "kind": "Number",
+            "value": "999.995"
+          }
+        },
+        "trap_tags": [
+          "precision_boundary"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01403",
+          "sqlstate": null,
+          "message": "no data found",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "P0002",
+          "sqlstate": "P0002",
+          "message": "query returned no rows",
+          "mapped_sqlstate": "P0002"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.SAFE_DIVIDE=>hr.safe_divide",
+      "oracle_routine": "HR.SAFE_DIVIDE",
+      "postgres_routine": "hr.safe_divide",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Number",
+            "value": "1.225"
+          },
+          "P_B": {
+            "kind": "Number",
+            "value": "1.225"
+          }
+        },
+        "trap_tags": [
+          "number_round_half"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.SAFE_DIVIDE=>hr.safe_divide",
+      "oracle_routine": "HR.SAFE_DIVIDE",
+      "postgres_routine": "hr.safe_divide",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Number",
+            "value": "1.224"
+          },
+          "P_B": {
+            "kind": "Number",
+            "value": "1.224"
+          }
+        },
+        "trap_tags": [
+          "number_round_down"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.SAFE_DIVIDE=>hr.safe_divide",
+      "oracle_routine": "HR.SAFE_DIVIDE",
+      "postgres_routine": "hr.safe_divide",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Number",
+            "value": "0"
+          },
+          "P_B": {
+            "kind": "Number",
+            "value": "0"
+          }
+        },
+        "trap_tags": [
+          "zero_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01476",
+          "sqlstate": null,
+          "message": "divisor is equal to zero",
+          "mapped_sqlstate": "22012"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "22012",
+          "sqlstate": "22012",
+          "message": "division by zero",
+          "mapped_sqlstate": "22012"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.SAFE_DIVIDE=>hr.safe_divide",
+      "oracle_routine": "HR.SAFE_DIVIDE",
+      "postgres_routine": "hr.safe_divide",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Number",
+            "value": "-1.235"
+          },
+          "P_B": {
+            "kind": "Number",
+            "value": "-1.235"
+          }
+        },
+        "trap_tags": [
+          "negative_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.SAFE_DIVIDE=>hr.safe_divide",
+      "oracle_routine": "HR.SAFE_DIVIDE",
+      "postgres_routine": "hr.safe_divide",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Number",
+            "value": "999.995"
+          },
+          "P_B": {
+            "kind": "Number",
+            "value": "999.995"
+          }
+        },
+        "trap_tags": [
+          "precision_boundary"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.SAFE_DIVIDE=>hr.safe_divide",
+      "oracle_routine": "HR.SAFE_DIVIDE",
+      "postgres_routine": "hr.safe_divide",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Float",
+            "value": 10.0
+          },
+          "P_B": {
+            "kind": "Float",
+            "value": 2.0
+          }
+        },
+        "trap_tags": [
+          "normal_divide"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "5"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "5"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.SAFE_DIVIDE=>hr.safe_divide",
+      "oracle_routine": "HR.SAFE_DIVIDE",
+      "postgres_routine": "hr.safe_divide",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Float",
+            "value": 10.0
+          },
+          "P_B": {
+            "kind": "Float",
+            "value": 0.0
+          }
+        },
+        "trap_tags": [
+          "divide_by_zero"
+        ]
+      },
+      "oracle": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "ORA-01476",
+          "sqlstate": null,
+          "message": "divisor is equal to zero",
+          "mapped_sqlstate": "22012"
+        },
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "22012",
+          "sqlstate": "22012",
+          "message": "division by zero",
+          "mapped_sqlstate": "22012"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.SAFE_DIVIDE=>hr.safe_divide",
+      "oracle_routine": "HR.SAFE_DIVIDE",
+      "postgres_routine": "hr.safe_divide",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Float",
+            "value": 0.0
+          },
+          "P_B": {
+            "kind": "Float",
+            "value": 5.0
+          }
+        },
+        "trap_tags": [
+          "zero_numerator"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "0"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "0"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.SAFE_DIVIDE=>hr.safe_divide",
+      "oracle_routine": "HR.SAFE_DIVIDE",
+      "postgres_routine": "hr.safe_divide",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Float",
+            "value": -9.0
+          },
+          "P_B": {
+            "kind": "Float",
+            "value": 3.0
+          }
+        },
+        "trap_tags": [
+          "negative_divide"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "-3"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "-3"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.DIVIDE_OR_NULL=>hr.divide_or_null",
+      "oracle_routine": "HR.DIVIDE_OR_NULL",
+      "postgres_routine": "hr.divide_or_null",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Number",
+            "value": "1.225"
+          },
+          "P_B": {
+            "kind": "Number",
+            "value": "1.225"
+          }
+        },
+        "trap_tags": [
+          "number_round_half"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.DIVIDE_OR_NULL=>hr.divide_or_null",
+      "oracle_routine": "HR.DIVIDE_OR_NULL",
+      "postgres_routine": "hr.divide_or_null",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Number",
+            "value": "1.224"
+          },
+          "P_B": {
+            "kind": "Number",
+            "value": "1.224"
+          }
+        },
+        "trap_tags": [
+          "number_round_down"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.DIVIDE_OR_NULL=>hr.divide_or_null",
+      "oracle_routine": "HR.DIVIDE_OR_NULL",
+      "postgres_routine": "hr.divide_or_null",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Number",
+            "value": "0"
+          },
+          "P_B": {
+            "kind": "Number",
+            "value": "0"
+          }
+        },
+        "trap_tags": [
+          "zero_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Null"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "22012",
+          "sqlstate": "22012",
+          "message": "division by zero",
+          "mapped_sqlstate": "22012"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "exception",
+          "oracle": "success",
+          "postgres": "22012 division by zero",
+          "note": "PostgreSQL raised, Oracle succeeded"
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_B": {
+            "kind": "Number",
+            "value": "0"
+          }
+        },
+        "trap_tags": [
+          "zero_numeric"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.DIVIDE_OR_NULL=>hr.divide_or_null",
+      "oracle_routine": "HR.DIVIDE_OR_NULL",
+      "postgres_routine": "hr.divide_or_null",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Number",
+            "value": "-1.235"
+          },
+          "P_B": {
+            "kind": "Number",
+            "value": "-1.235"
+          }
+        },
+        "trap_tags": [
+          "negative_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.DIVIDE_OR_NULL=>hr.divide_or_null",
+      "oracle_routine": "HR.DIVIDE_OR_NULL",
+      "postgres_routine": "hr.divide_or_null",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Number",
+            "value": "999.995"
+          },
+          "P_B": {
+            "kind": "Number",
+            "value": "999.995"
+          }
+        },
+        "trap_tags": [
+          "precision_boundary"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "1"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.DIVIDE_OR_NULL=>hr.divide_or_null",
+      "oracle_routine": "HR.DIVIDE_OR_NULL",
+      "postgres_routine": "hr.divide_or_null",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Float",
+            "value": 10.0
+          },
+          "P_B": {
+            "kind": "Float",
+            "value": 2.0
+          }
+        },
+        "trap_tags": [
+          "normal_divide"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "5"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "5"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.DIVIDE_OR_NULL=>hr.divide_or_null",
+      "oracle_routine": "HR.DIVIDE_OR_NULL",
+      "postgres_routine": "hr.divide_or_null",
+      "status": "fail",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Float",
+            "value": 10.0
+          },
+          "P_B": {
+            "kind": "Float",
+            "value": 0.0
+          }
+        },
+        "trap_tags": [
+          "divide_by_zero"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Null"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": null,
+        "out_params": {},
+        "cursors": {},
+        "exception": {
+          "code": "22012",
+          "sqlstate": "22012",
+          "message": "division by zero",
+          "mapped_sqlstate": "22012"
+        },
+        "rows_affected": 0
+      },
+      "diffs": [
+        {
+          "path": "exception",
+          "oracle": "success",
+          "postgres": "22012 division by zero",
+          "note": "PostgreSQL raised, Oracle succeeded"
+        }
+      ],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": {
+        "values": {
+          "P_B": {
+            "kind": "Float",
+            "value": 0.0
+          }
+        },
+        "trap_tags": [
+          "divide_by_zero"
+        ]
+      },
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.DIVIDE_OR_NULL=>hr.divide_or_null",
+      "oracle_routine": "HR.DIVIDE_OR_NULL",
+      "postgres_routine": "hr.divide_or_null",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Float",
+            "value": 0.0
+          },
+          "P_B": {
+            "kind": "Float",
+            "value": 5.0
+          }
+        },
+        "trap_tags": [
+          "zero_numerator"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "0"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "0"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.DIVIDE_OR_NULL=>hr.divide_or_null",
+      "oracle_routine": "HR.DIVIDE_OR_NULL",
+      "postgres_routine": "hr.divide_or_null",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_A": {
+            "kind": "Float",
+            "value": -9.0
+          },
+          "P_B": {
+            "kind": "Float",
+            "value": 3.0
+          }
+        },
+        "trap_tags": [
+          "negative_divide"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Number",
+          "value": "-3"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Number",
+          "value": "-3"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.EMP_PKG.GET_COUNT=>hr.emp_pkg.get_count",
+      "oracle_routine": "HR.EMP_PKG.GET_COUNT",
+      "postgres_routine": "hr.emp_pkg.get_count",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Number",
+            "value": "1.225"
+          }
+        },
+        "trap_tags": [
+          "number_round_half"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.EMP_PKG.GET_COUNT=>hr.emp_pkg.get_count",
+      "oracle_routine": "HR.EMP_PKG.GET_COUNT",
+      "postgres_routine": "hr.emp_pkg.get_count",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Number",
+            "value": "1.224"
+          }
+        },
+        "trap_tags": [
+          "number_round_down"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.EMP_PKG.GET_COUNT=>hr.emp_pkg.get_count",
+      "oracle_routine": "HR.EMP_PKG.GET_COUNT",
+      "postgres_routine": "hr.emp_pkg.get_count",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Number",
+            "value": "0"
+          }
+        },
+        "trap_tags": [
+          "zero_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.EMP_PKG.GET_COUNT=>hr.emp_pkg.get_count",
+      "oracle_routine": "HR.EMP_PKG.GET_COUNT",
+      "postgres_routine": "hr.emp_pkg.get_count",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Number",
+            "value": "-1.235"
+          }
+        },
+        "trap_tags": [
+          "negative_numeric"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.EMP_PKG.GET_COUNT=>hr.emp_pkg.get_count",
+      "oracle_routine": "HR.EMP_PKG.GET_COUNT",
+      "postgres_routine": "hr.emp_pkg.get_count",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Number",
+            "value": "999.995"
+          }
+        },
+        "trap_tags": [
+          "precision_boundary"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.EMP_PKG.GET_COUNT=>hr.emp_pkg.get_count",
+      "oracle_routine": "HR.EMP_PKG.GET_COUNT",
+      "postgres_routine": "hr.emp_pkg.get_count",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Integer",
+            "value": 99
+          }
+        },
+        "trap_tags": [
+          "zero_rows"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 0
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.EMP_PKG.GET_COUNT=>hr.emp_pkg.get_count",
+      "oracle_routine": "HR.EMP_PKG.GET_COUNT",
+      "postgres_routine": "hr.emp_pkg.get_count",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Integer",
+            "value": 10
+          }
+        },
+        "trap_tags": [
+          "one_row"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 1
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 1
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.EMP_PKG.GET_COUNT=>hr.emp_pkg.get_count",
+      "oracle_routine": "HR.EMP_PKG.GET_COUNT",
+      "postgres_routine": "hr.emp_pkg.get_count",
+      "status": "pass",
+      "inputs": {
+        "values": {
+          "P_DEPTNO": {
+            "kind": "Integer",
+            "value": 30
+          }
+        },
+        "trap_tags": [
+          "many_rows"
+        ]
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 3
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Integer",
+          "value": 3
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    },
+    {
+      "pair_id": "HR.UNSAFE_COMMIT_AUDIT=>hr.unsafe_commit_audit",
+      "oracle_routine": "HR.UNSAFE_COMMIT_AUDIT",
+      "postgres_routine": "hr.unsafe_commit_audit",
+      "status": "unsafe",
+      "inputs": {
+        "values": {},
+        "trap_tags": []
+      },
+      "oracle": null,
+      "postgres": null,
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [
+        "COMMIT"
+      ],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": "refused: non-rollbackable side effects; pass --allow-unsafe --disposable"
+    },
+    {
+      "pair_id": "HR.CLOCK_NOW=>hr.clock_now",
+      "oracle_routine": "HR.CLOCK_NOW",
+      "postgres_routine": "hr.clock_now",
+      "status": "pass",
+      "inputs": {
+        "values": {},
+        "trap_tags": []
+      },
+      "oracle": {
+        "return_value": {
+          "kind": "Timestamp",
+          "value": "2026-12-26 14:00:01"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "postgres": {
+        "return_value": {
+          "kind": "Timestamp",
+          "value": "2026-12-26 14:00:02"
+        },
+        "out_params": {},
+        "cursors": {},
+        "exception": null,
+        "rows_affected": 0
+      },
+      "diffs": [],
+      "table_deltas_oracle": [],
+      "table_deltas_postgres": [],
+      "unsafe_findings": [],
+      "shrunk_inputs": null,
+      "duration_ms": 0,
+      "error": null
+    }
+  ]
+}

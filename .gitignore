@@ -1,0 +1,15 @@
+/target
+/web/node_modules
+/web/dist
+/pgparity-out
+/bench/out
+/bench/wrong-conversions/out
+/bench/wrong-conversions/out-phase1
+/bench/wrong-conversions/out-phase2
+/bench/wrong-conversions/out-live-ci
+/bench/external-100/out
+/*.db
+/pgparity-server.db
+.DS_Store
+*.log
+.env

@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>pgparity cutover sign-off · hr-sample</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0b0d10; --panel: #12151a; --line: #232833; --text: #e8eaed; --muted: #9aa3b2;
+  --pass: #3fb950; --fail: #f85149; --unsafe: #d29922; --ora: #3d1f24; --pg: #1b3326;
+  --accent: #58a6ff;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f6f8fa; --panel: #ffffff; --line: #d0d7de; --text: #1f2328; --muted: #656d76;
+    --ora: #ffebe9; --pg: #dafbe1;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+header.top { padding: 28px 32px; border-bottom: 1px solid var(--line); }
+h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+.muted { color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; padding: 20px 32px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.kpi b { display: block; font-size: 22px; }
+main { padding: 8px 32px 48px; }
+.case { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 12px 0; }
+.case header { display: flex; gap: 12px; align-items: center; }
+.case h3 { margin: 0; font-size: 15px; font-weight: 600; flex: 1; }
+.pill { font-size: 11px; font-weight: 700; letter-spacing: .04em; padding: 3px 8px; border-radius: 999px; }
+.pill.pass { background: #23863633; color: var(--pass); }
+.pill.fail { background: #da363333; color: var(--fail); }
+.pill.unsafe { background: #9e6a0333; color: var(--unsafe); }
+.pill.skip { background: #30363d; color: var(--muted); }
+pre { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; white-space: pre-wrap; margin: 8px 0 0; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.split .ora { background: var(--ora); padding: 8px; border-radius: 8px; }
+.split .pg { background: var(--pg); padding: 8px; border-radius: 8px; }
+.path { font-size: 12px; color: var(--accent); margin-top: 10px; }
+.note { font-size: 12px; color: var(--muted); }
+.gov { padding: 0 32px 32px; color: var(--muted); font-size: 13px; }
+.arrow { color: var(--muted); }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>pgparity cutover sign-off</h1>
+  <div class="muted">hr-sample · demo · run 8d90d1a6-1f5b-4718-b9f9-dad331cc009a · 2026-12-26T14:57:01.247844567+00:00 · mode demo</div>
+</header>
+<section class="kpis">
+  <div class="kpi"><span class="muted">Total</span><b>85</b></div>
+  <div class="kpi"><span class="muted">Passed</span><b>64</b></div>
+  <div class="kpi"><span class="muted">Failed</span><b>20</b></div>
+  <div class="kpi"><span class="muted">Unsafe blocked</span><b>1</b></div>
+  <div class="kpi"><span class="muted">Errors</span><b>0</b></div>
+</section>
+<main>
+<article class="case" id="case-0">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7369
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-1">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7499
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-2">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7521
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-3">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7839
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-4">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7902
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-5">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7654
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-6">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-7">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-8">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-9">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-10">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.GET_EMPLOYEE_NAME <span class="arrow">↔</span> hr.get_employee_name</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-11">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.NORMALIZE_EMAIL <span class="arrow">↔</span> hr.normalize_email</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMAIL&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">return_value</div><div class="split"><pre class="ora">&quot;MISSING&quot;</pre><pre class="pg">&quot;&quot;</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMAIL&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-12">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.NORMALIZE_EMAIL <span class="arrow">↔</span> hr.normalize_email</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMAIL&quot;: {
+    &quot;kind&quot;: &quot;Null&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-13">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.NORMALIZE_EMAIL <span class="arrow">↔</span> hr.normalize_email</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMAIL&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;  &quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-14">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.NORMALIZE_EMAIL <span class="arrow">↔</span> hr.normalize_email</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMAIL&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;User@Example.COM&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-15">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7369
+  }
+}</pre></div>
+              <div class="diff"><div class="path">return_value</div><div class="split"><pre class="ora">1980-12-17 09:15:00</pre><pre class="pg">1980-12-17 00:00:00</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7369
+  }
+}</pre></div>
+            </article><article class="case" id="case-16">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7499
+  }
+}</pre></div>
+              <div class="diff"><div class="path">return_value</div><div class="split"><pre class="ora">1981-02-20 14:30:00</pre><pre class="pg">1981-02-20 00:00:00</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7499
+  }
+}</pre></div>
+            </article><article class="case" id="case-17">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7521
+  }
+}</pre></div>
+              <div class="diff"><div class="path">return_value</div><div class="split"><pre class="ora">1981-02-22 08:00:00</pre><pre class="pg">1981-02-22 00:00:00</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7521
+  }
+}</pre></div>
+            </article><article class="case" id="case-18">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7839
+  }
+}</pre></div>
+              <div class="diff"><div class="path">return_value</div><div class="split"><pre class="ora">1981-11-17 00:00:00</pre><pre class="pg">1981-11-17 00:00:00</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7839
+  }
+}</pre></div>
+            </article><article class="case" id="case-19">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7902
+  }
+}</pre></div>
+              <div class="diff"><div class="path">return_value</div><div class="split"><pre class="ora">1981-12-03 11:45:00</pre><pre class="pg">1981-12-03 00:00:00</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7902
+  }
+}</pre></div>
+            </article><article class="case" id="case-20">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7654
+  }
+}</pre></div>
+              <div class="diff"><div class="path">return_value</div><div class="split"><pre class="ora">1981-09-28 16:20:00</pre><pre class="pg">1981-09-28 00:00:00</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7654
+  }
+}</pre></div>
+            </article><article class="case" id="case-21">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-22">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-23">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-24">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-25">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.HIRE_STAMP <span class="arrow">↔</span> hr.hire_stamp</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-26">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.ROUND_COMMISSION <span class="arrow">↔</span> hr.round_commission</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_AMOUNT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">return_value</div><div class="split"><pre class="ora">1.23</pre><pre class="pg">1.22</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_AMOUNT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-27">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.ROUND_COMMISSION <span class="arrow">↔</span> hr.round_commission</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_AMOUNT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-28">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.ROUND_COMMISSION <span class="arrow">↔</span> hr.round_commission</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_AMOUNT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-29">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.ROUND_COMMISSION <span class="arrow">↔</span> hr.round_commission</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_AMOUNT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">return_value</div><div class="split"><pre class="ora">-1.24</pre><pre class="pg">-1.23</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_AMOUNT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-30">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.ROUND_COMMISSION <span class="arrow">↔</span> hr.round_commission</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_AMOUNT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">return_value</div><div class="split"><pre class="ora">1000.00</pre><pre class="pg">999.99</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_AMOUNT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-31">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.FIND_DEPT_BY_CODE <span class="arrow">↔</span> hr.find_dept_by_code</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_CODE&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-32">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.FIND_DEPT_BY_CODE <span class="arrow">↔</span> hr.find_dept_by_code</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_CODE&quot;: {
+    &quot;kind&quot;: &quot;Null&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-33">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.FIND_DEPT_BY_CODE <span class="arrow">↔</span> hr.find_dept_by_code</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_CODE&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;  &quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-34">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.FIND_DEPT_BY_CODE <span class="arrow">↔</span> hr.find_dept_by_code</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_CODE&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;User@Example.COM&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-35">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.FIND_DEPT_BY_CODE <span class="arrow">↔</span> hr.find_dept_by_code</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_CODE&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;RD&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">exception</div><div class="split"><pre class="ora">success</pre><pre class="pg">P0002 query returned no rows</pre></div><div class="note">PostgreSQL raised, Oracle succeeded</div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_CODE&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;RD&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-36">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.FIND_DEPT_BY_CODE <span class="arrow">↔</span> hr.find_dept_by_code</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_CODE&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;RD  &quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-37">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.FIND_DEPT_BY_CODE <span class="arrow">↔</span> hr.find_dept_by_code</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_CODE&quot;: {
+    &quot;kind&quot;: &quot;Text&quot;,
+    &quot;value&quot;: &quot;ACCT&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-38">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.LIST_EMPLOYEES <span class="arrow">↔</span> hr.list_employees</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-39">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.LIST_EMPLOYEES <span class="arrow">↔</span> hr.list_employees</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-40">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.LIST_EMPLOYEES <span class="arrow">↔</span> hr.list_employees</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-41">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.LIST_EMPLOYEES <span class="arrow">↔</span> hr.list_employees</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-42">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.LIST_EMPLOYEES <span class="arrow">↔</span> hr.list_employees</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-43">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.LIST_EMPLOYEES <span class="arrow">↔</span> hr.list_employees</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 99
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-44">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.LIST_EMPLOYEES <span class="arrow">↔</span> hr.list_employees</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 10
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-45">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.LIST_EMPLOYEES <span class="arrow">↔</span> hr.list_employees</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 30
+  }
+}</pre></div>
+              <div class="diff"><div class="path">cursor.P_CURSOR[0]</div><div class="split"><pre class="ora">COMM=300.00 EMPNO=7499 ENAME=&quot;ALLEN&quot;</pre><pre class="pg">COMM=NULL EMPNO=7654 ENAME=&quot;MARTIN&quot;</pre></div><div class="note">ref-cursor row mismatch (order-sensitive)</div></div><div class="diff"><div class="path">cursor.P_CURSOR[1]</div><div class="split"><pre class="ora">COMM=500.00 EMPNO=7521 ENAME=&quot;WARD&quot;</pre><pre class="pg">COMM=300.00 EMPNO=7499 ENAME=&quot;ALLEN&quot;</pre></div><div class="note">ref-cursor row mismatch (order-sensitive)</div></div><div class="diff"><div class="path">cursor.P_CURSOR[2]</div><div class="split"><pre class="ora">COMM=NULL EMPNO=7654 ENAME=&quot;MARTIN&quot;</pre><pre class="pg">COMM=500.00 EMPNO=7521 ENAME=&quot;WARD&quot;</pre></div><div class="note">ref-cursor row mismatch (order-sensitive)</div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 30
+  }
+}</pre></div>
+            </article><article class="case" id="case-46">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">1 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7369
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;10&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">out.P_NEW_SAL</div><div class="split"><pre class="ora">880.00</pre><pre class="pg">800.00</pre></div></div><div class="diff"><div class="path">table_deltas</div><div class="split"><pre class="ora">EMPLOYEES:+1/-1</pre><pre class="pg">none</pre></div><div class="note">before/after table side effects differ</div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7369
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-47">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">1 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7499
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;10&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">out.P_NEW_SAL</div><div class="split"><pre class="ora">1760.00</pre><pre class="pg">1600.00</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7499
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-48">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">1 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7521
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;10&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">out.P_NEW_SAL</div><div class="split"><pre class="ora">1375.00</pre><pre class="pg">1250.00</pre></div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7521
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-49">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">1 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7839
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;10&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">out.P_NEW_SAL</div><div class="split"><pre class="ora">5500.00</pre><pre class="pg">5000.00</pre></div></div><div class="diff"><div class="path">table_deltas</div><div class="split"><pre class="ora">EMPLOYEES:+1/-1</pre><pre class="pg">none</pre></div><div class="note">before/after table side effects differ</div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7839
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-50">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">1 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7902
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;10&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">out.P_NEW_SAL</div><div class="split"><pre class="ora">3300.00</pre><pre class="pg">3000.00</pre></div></div><div class="diff"><div class="path">table_deltas</div><div class="split"><pre class="ora">EMPLOYEES:+1/-1</pre><pre class="pg">none</pre></div><div class="note">before/after table side effects differ</div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7902
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-51">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">1 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7654
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;10&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">out.P_NEW_SAL</div><div class="split"><pre class="ora">1375.00</pre><pre class="pg">1250.00</pre></div></div><div class="diff"><div class="path">table_deltas</div><div class="split"><pre class="ora">EMPLOYEES:+1/-1</pre><pre class="pg">none</pre></div><div class="note">before/after table side effects differ</div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 7654
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-52">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-53">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-54">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-55">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-56">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.RAISE_SALARY <span class="arrow">↔</span> hr.raise_salary</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_EMPNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  },
+  &quot;P_PCT&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-57">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.SAFE_DIVIDE <span class="arrow">↔</span> hr.safe_divide</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-58">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.SAFE_DIVIDE <span class="arrow">↔</span> hr.safe_divide</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-59">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.SAFE_DIVIDE <span class="arrow">↔</span> hr.safe_divide</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-60">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.SAFE_DIVIDE <span class="arrow">↔</span> hr.safe_divide</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-61">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.SAFE_DIVIDE <span class="arrow">↔</span> hr.safe_divide</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-62">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.SAFE_DIVIDE <span class="arrow">↔</span> hr.safe_divide</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 10.0
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 2.0
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-63">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.SAFE_DIVIDE <span class="arrow">↔</span> hr.safe_divide</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 10.0
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 0.0
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-64">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.SAFE_DIVIDE <span class="arrow">↔</span> hr.safe_divide</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 0.0
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 5.0
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-65">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.SAFE_DIVIDE <span class="arrow">↔</span> hr.safe_divide</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: -9.0
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 3.0
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-66">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.DIVIDE_OR_NULL <span class="arrow">↔</span> hr.divide_or_null</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-67">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.DIVIDE_OR_NULL <span class="arrow">↔</span> hr.divide_or_null</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-68">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.DIVIDE_OR_NULL <span class="arrow">↔</span> hr.divide_or_null</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  }
+}</pre></div>
+              <div class="diff"><div class="path">exception</div><div class="split"><pre class="ora">success</pre><pre class="pg">22012 division by zero</pre></div><div class="note">PostgreSQL raised, Oracle succeeded</div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  }
+}</pre></div>
+            </article><article class="case" id="case-69">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.DIVIDE_OR_NULL <span class="arrow">↔</span> hr.divide_or_null</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-70">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.DIVIDE_OR_NULL <span class="arrow">↔</span> hr.divide_or_null</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-71">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.DIVIDE_OR_NULL <span class="arrow">↔</span> hr.divide_or_null</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 10.0
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 2.0
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-72">
+              <header>
+                <span class="pill fail">FAIL</span>
+                <h3>HR.DIVIDE_OR_NULL <span class="arrow">↔</span> hr.divide_or_null</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 10.0
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 0.0
+  }
+}</pre></div>
+              <div class="diff"><div class="path">exception</div><div class="split"><pre class="ora">success</pre><pre class="pg">22012 division by zero</pre></div><div class="note">PostgreSQL raised, Oracle succeeded</div></div>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>{
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 0.0
+  }
+}</pre></div>
+            </article><article class="case" id="case-73">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.DIVIDE_OR_NULL <span class="arrow">↔</span> hr.divide_or_null</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 0.0
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 5.0
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-74">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.DIVIDE_OR_NULL <span class="arrow">↔</span> hr.divide_or_null</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_A&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: -9.0
+  },
+  &quot;P_B&quot;: {
+    &quot;kind&quot;: &quot;Float&quot;,
+    &quot;value&quot;: 3.0
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-75">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.EMP_PKG.GET_COUNT <span class="arrow">↔</span> hr.emp_pkg.get_count</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.225&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-76">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.EMP_PKG.GET_COUNT <span class="arrow">↔</span> hr.emp_pkg.get_count</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;1.224&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-77">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.EMP_PKG.GET_COUNT <span class="arrow">↔</span> hr.emp_pkg.get_count</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;0&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-78">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.EMP_PKG.GET_COUNT <span class="arrow">↔</span> hr.emp_pkg.get_count</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;-1.235&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-79">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.EMP_PKG.GET_COUNT <span class="arrow">↔</span> hr.emp_pkg.get_count</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Number&quot;,
+    &quot;value&quot;: &quot;999.995&quot;
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-80">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.EMP_PKG.GET_COUNT <span class="arrow">↔</span> hr.emp_pkg.get_count</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 99
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-81">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.EMP_PKG.GET_COUNT <span class="arrow">↔</span> hr.emp_pkg.get_count</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 10
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-82">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.EMP_PKG.GET_COUNT <span class="arrow">↔</span> hr.emp_pkg.get_count</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{
+  &quot;P_DEPTNO&quot;: {
+    &quot;kind&quot;: &quot;Integer&quot;,
+    &quot;value&quot;: 30
+  }
+}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-83">
+              <header>
+                <span class="pill unsafe">UNSAFE</span>
+                <h3>HR.UNSAFE_COMMIT_AUDIT <span class="arrow">↔</span> hr.unsafe_commit_audit</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article><article class="case" id="case-84">
+              <header>
+                <span class="pill pass">PASS</span>
+                <h3>HR.CLOCK_NOW <span class="arrow">↔</span> hr.clock_now</h3>
+                <span class="muted">0 ms</span>
+              </header>
+              <div class="inputs"><strong>Inputs</strong><pre>{}</pre></div>
+              <span class="muted">—</span>
+              <div class="repro"><strong>Minimal reproducer</strong><pre>—</pre></div>
+            </article>
+</main>
+<section class="gov">
+  <p>Governance evidence: tool pgparity 0.1.0. Oracle target demo://oracle. PostgreSQL target demo://postgres (community). Allow unsafe: false. Disposable: false.</p>
+  <p>A pass means no difference was found on these inputs. It is not a formal proof of equivalence. Masking: clocks=true, sequences=true, uuids=true, float tolerance=0.000000001.</p>
+</section>
+</body>
+</html>

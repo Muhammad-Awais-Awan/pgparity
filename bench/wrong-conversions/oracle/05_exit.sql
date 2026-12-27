@@ -1,0 +1,16 @@
+ALTER SESSION SET CONTAINER = FREEPDB1;
+ALTER SESSION SET CURRENT_SCHEMA = P0UNSAFE;
+
+CREATE TABLE p0_unsafe_log (id NUMBER, note VARCHAR2(20));
+INSERT INTO p0_unsafe_log VALUES (1, 'seed');
+COMMIT;
+
+CREATE OR REPLACE PROCEDURE p0_unsafe_only(p_note VARCHAR2) IS
+BEGIN
+  INSERT INTO p0_unsafe_log(id, note) VALUES (2, NVL(p_note, 'X'));
+  COMMIT;
+END;
+/
+
+GRANT EXECUTE ON p0_unsafe_only TO hr;
+GRANT SELECT, INSERT ON p0_unsafe_log TO hr;

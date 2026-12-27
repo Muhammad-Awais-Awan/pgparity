@@ -1,0 +1,162 @@
+{
+  "note": "Every vendored routine comes from a public upstream repository. This project did not author the PL/SQL.",
+  "conversion": {
+    "tool": "Ora2Pg",
+    "version": "25.0",
+    "mode": "file conversion without an Oracle catalog connection",
+    "config": "bench/external-100/ora2pg.conf",
+    "command_package": "ora2pg -c bench/external-100/ora2pg.conf -p -t PACKAGE -i <spec+body> -o <out.sql>",
+    "command_function": "ora2pg -c bench/external-100/ora2pg.conf -p -t FUNCTION -i <file> -o <out.sql>",
+    "command_procedure": "ora2pg -c bench/external-100/ora2pg.conf -p -t PROCEDURE -i <file> -o <out.sql>",
+    "load_hygiene": "The loader turns off Ora2Pg's ON_ERROR_STOP so one failed object does not hide later CREATE statements. Converted bodies are otherwise left as Ora2Pg emitted them."
+  },
+  "sources": [
+    {
+      "id": "alexandria-plsql-utils",
+      "repository": "https://github.com/mortenbra/alexandria-plsql-utils",
+      "commit": "ada48755255df1be0bde6708adf243747c0000bd",
+      "license": "BSD-3-Clause",
+      "license_file": "bench/external-100/upstream/alexandria-plsql-utils/license.txt",
+      "files": [
+        "setup/types.sql",
+        "ora/crypto_util_pkg.pks",
+        "ora/crypto_util_pkg.pkb",
+        "ora/date_util_pkg.pks",
+        "ora/date_util_pkg.pkb",
+        "ora/debug_pkg.pks",
+        "ora/debug_pkg.pkb",
+        "ora/encode_util_pkg.pks",
+        "ora/encode_util_pkg.pkb",
+        "ora/file_util_pkg.pks",
+        "ora/file_util_pkg.pkb",
+        "ora/math_util_pkg.pks",
+        "ora/math_util_pkg.pkb",
+        "ora/random_util_pkg.pks",
+        "ora/random_util_pkg.pkb",
+        "ora/raw_util_pkg.pks",
+        "ora/raw_util_pkg.pkb",
+        "ora/regexp_util_pkg.pks",
+        "ora/regexp_util_pkg.pkb",
+        "ora/sql_util_pkg.pks",
+        "ora/sql_util_pkg.pkb",
+        "ora/string_util_pkg.pks",
+        "ora/string_util_pkg.pkb",
+        "ora/xml_util_pkg.pks",
+        "ora/xml_util_pkg.pkb",
+        "ora/zip_util_pkg.pks",
+        "ora/zip_util_pkg.pkb",
+        "ora/validation_util_pkg.pks",
+        "ora/validation_util_pkg.pkb",
+        "ora/csv_util_pkg.pks",
+        "ora/csv_util_pkg.pkb",
+        "ora/uri_template_util_pkg.pks",
+        "ora/uri_template_util_pkg.pkb"
+      ]
+    },
+    {
+      "id": "plutil",
+      "repository": "https://github.com/teotiger/plutil",
+      "commit": "d06fc073e640ab04055cc93a620c90cac4eb454c",
+      "license": "MIT",
+      "license_file": "bench/external-100/upstream/plutil/license.txt",
+      "files": ["source/plutil.pks", "source/plutil.pkb"]
+    },
+    {
+      "id": "oos-utils",
+      "repository": "https://github.com/OraOpenSource/oos-utils",
+      "commit": "b6217292bc744211eaee9e1d11ca7a0b495bc44d",
+      "license": "MIT",
+      "license_file": "bench/external-100/upstream/oos-utils/LICENSE",
+      "files": [
+        "source/tables/oos_util_values.sql",
+        "source/packages/oos_util.pks",
+        "source/packages/oos_util.pkb",
+        "source/packages/oos_util_string.pks",
+        "source/packages/oos_util_string.pkb",
+        "source/packages/oos_util_date.pks",
+        "source/packages/oos_util_date.pkb",
+        "source/packages/oos_util_validation.pks",
+        "source/packages/oos_util_validation.pkb",
+        "source/packages/oos_util_bit.pks",
+        "source/packages/oos_util_bit.pkb",
+        "source/packages/oos_util_lob.pks",
+        "source/packages/oos_util_lob.pkb",
+        "source/packages/oos_util_crypto.pks",
+        "source/packages/oos_util_crypto.pkb",
+        "source/packages/oos_util_totp.pks",
+        "source/packages/oos_util_totp.pkb",
+        "source/packages/oos_util_web.pks",
+        "source/packages/oos_util_web.pkb"
+      ]
+    },
+    {
+      "id": "oracle_plsql_utils",
+      "repository": "https://github.com/BrenPatF/oracle_plsql_utils",
+      "commit": "3442298f37f0638023d88427d3ba5937c7f5ad86",
+      "license": "MIT",
+      "license_file": "bench/external-100/upstream/oracle_plsql_utils/LICENSE",
+      "files": [
+        "lib/install_utils.sql",
+        "lib/utils.pks",
+        "lib/utils.pkb"
+      ]
+    },
+    {
+      "id": "oracle-developer-utilities",
+      "repository": "https://github.com/oracle-developer/utilities",
+      "commit": "c75279046471fd5402b231119f2146ff216ca39d",
+      "license": "MIT",
+      "license_file": "bench/external-100/upstream/oracle-developer-utilities/LICENSE",
+      "files": [
+        "ccard.sql",
+        "counter.sql",
+        "csort.sql",
+        "data_dump.sql",
+        "is_number.sql",
+        "merge_counter.sql",
+        "put_line.sql",
+        "replacef.sql",
+        "stk.sql",
+        "timer.sql"
+      ]
+    },
+    {
+      "id": "db-sample-schemas",
+      "repository": "https://github.com/oracle-samples/db-sample-schemas",
+      "commit": "6660bad68c07bd143430ace58565b3f727e17263",
+      "license": "MIT",
+      "license_file": "bench/external-100/upstream/db-sample-schemas/LICENSE.txt",
+      "files": [
+        "human_resources/hr_create.sql",
+        "human_resources/hr_code.sql",
+        "order_entry/oe_cre.sql",
+        "order_entry/poe_v3.sql"
+      ]
+    },
+    {
+      "id": "plsql_utilities",
+      "repository": "https://github.com/lee-lindley/plsql_utilities",
+      "commit": "5f131a81e1837ccd44a047e46e0cde4bf879d238",
+      "license": "MIT",
+      "license_file": "bench/external-100/upstream/plsql_utilities/LICENSE",
+      "files": [
+        "app_csv_pkg/app_csv_pkg.pks",
+        "app_csv_pkg/app_csv_pkg.pkb",
+        "app_lob/app_lob.pks",
+        "app_lob/app_lob.pkb",
+        "app_parameter/app_parameter.pks",
+        "app_parameter/app_parameter.pkb",
+        "app_parameter/app_parameters.sql",
+        "app_types/arr_varchar2_udt.tps",
+        "app_types/arr_arr_varchar2_udt.tps",
+        "app_types/arr_clob_udt.tps",
+        "app_types/arr_arr_clob_udt.tps",
+        "app_types/arr_integer_udt.tps",
+        "as_zip/as_zip.pks",
+        "as_zip/as_zip.pkb",
+        "perlish_util/perlish_util_pkg.pks",
+        "perlish_util/perlish_util_pkg.pkb"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free:23-slim-faststart
+    container_name: pgparity-oracle
+    environment:
+      ORACLE_PASSWORD: oracle
+      APP_USER: hr
+      APP_USER_PASSWORD: hr
+    ports:
+      - "1521:1521"
+    volumes:
+      - ./oracle:/container-entrypoint-initdb.d:Z
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 15s
+      timeout: 10s
+      retries: 40
+      start_period: 40s
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: pgparity-postgres
+    environment:
+      POSTGRES_USER: hr
+      POSTGRES_PASSWORD: hr
+      POSTGRES_DB: hr
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres:/docker-entrypoint-initdb.d:Z
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hr -d hr"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
